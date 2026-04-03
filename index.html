@@ -1,2 +1,146 @@
 <!DOCTYPE html>
-<html><body>PLACEHOLDER INDEX - replace with final code</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Chaand Smruti ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+        color: white;
+    }
+    .screen {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 1s ease;
+        background-size: cover;
+        background-position: center;
+    }
+    .active { opacity: 1; }
+    .text {
+        font-size: 1.8rem;
+        font-weight: 600;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        animation: fadeInUp 1.2s ease forwards;
+        opacity: 0;
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .handwritten {
+        font-family: "Comic Sans MS", cursive;
+        white-space: pre-wrap;
+        border-right: 3px solid white;
+        overflow: hidden;
+        width: 0;
+        animation: typing 4s steps(50) forwards, blink .7s infinite;
+        font-size: 1.7rem;
+        text-shadow: 0 3px 10px black;
+    }
+    @keyframes typing { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: white;
+        top: -10px;
+        animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+        to { transform: translateY(120vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- 10 SCREENS WITH PLACEHOLDERS -->
+
+<div class="screen active" id="s1" style="background-image:url('img1.jpg')">
+    <div class="text">Made with effort…<br>For someone very special…</div>
+</div>
+
+<div class="screen" id="s2" style="background-image:url('img2.jpg')">
+    <div class="text">Who didn’t even ask… but still deserved it 🫶</div>
+</div>
+
+<div class="screen" id="s3" style="background-image:url('img3.jpg')">
+    <div class="text">Smruti…</div>
+</div>
+
+<div class="screen" id="s4" style="background-image:url('img4.jpg')">
+    <div class="text">You are really important to me…</div>
+</div>
+
+<div class="screen" id="s5" style="background-image:url('img5.jpg')">
+    <div class="text">Every moment with you feels special…</div>
+</div>
+
+<div class="screen" id="s6" style="background-image:url('img6.jpg')">
+    <div class="text">And I just wanted to make your day brighter ✨</div>
+</div>
+
+<div class="screen" id="s7" style="background-image:url('img7.jpg')">
+    <div class="text">So here’s something…</div>
+</div>
+
+<div class="screen" id="s8" style="background-image:url('img8.jpg')">
+    <div class="text">Straight from my heart… ❤️</div>
+</div>
+
+<div class="screen" id="s9" style="background-image:url('img9.jpg')">
+    <div class="handwritten">Happy Birthday, Smruti…  
+You deserve all the happiness.</div>
+</div>
+
+<div class="screen" id="s10" style="background-image:url('img10.jpg')">
+    <div class="text">Happiest Birthday to the cutest person in my life 💗</div>
+</div>
+
+<!-- AUDIO PLACEHOLDER -->
+<audio id="bgm" src="song.mp3"></audio>
+
+<script>
+let n = 1;
+const total = 10;
+const audio = document.getElementById("bgm");
+
+window.onload = () => audio.play();
+
+function next() {
+    if(n < total){
+        document.getElementById("s" + n).classList.remove("active");
+        n++;
+        document.getElementById("s" + n).classList.add("active");
+
+        if(n === 10) boomConfetti();
+    }
+}
+
+setInterval(next, 4000);
+
+function boomConfetti(){
+    for(let i=0;i<150;i++){
+        let c = document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left = Math.random()*100 + "vw";
+        c.style.animationDuration = (Math.random()*2+2) + "s";
+        document.body.appendChild(c);
+    }
+}
+</script>
+
+</body>
+  </html>
